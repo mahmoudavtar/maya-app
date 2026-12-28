@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مايا" />
+  <meta name="description" content="مايا — مساعدتك الصوتية الشخصية بالذكاء الاصطناعي، بتصميم أسود عميق وأنيق لآيفون 11" />
+
+  <title>مايا</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Deep velvety layered atmospheric light -->
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-bloom bloom-1"></div>
+      <div class="ambient-bloom bloom-2"></div>
+      <div class="ambient-bloom bloom-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1 class="brand-title">مايا</h1>
+          <button type="button" class="mode-caption" id="providerBadge" aria-label="تغيير المزود">
+            وضع تجريبي
+          </button>
+        </div>
+      </div>
+
+      <nav class="top-actions" aria-label="إجراءات سريعة">
+        <button type="button" class="icon-btn" id="toggleViewBtn" aria-label="عرض المحادثة" title="المحادثة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="الإعدادات" title="الإعدادات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main View 1: Voice Stage -->
+    <main class="voice-stage" id="voiceStage">
+      <div class="orb-zone">
+        <button type="button" class="orb-trigger" id="orbTrigger" aria-label="اضغط للتحدث مع مايا">
+          <canvas id="mayaOrb" width="600" height="600" aria-hidden="true"></canvas>
+        </button>
+        <p class="status-label" id="statusLabel">اضغط على الدائرة وتكلم</p>
+      </div>
+
+      <section class="caption-zone" aria-live="polite">
+        <p class="caption-user" id="liveUserCaption"></p>
+        <p class="caption-maya" id="liveMayaCaption">أهلاً بيك. أنا مايا، موجودة دايماً لو حابب تتكلم أو ترتب أفكارك.</p>
+      </section>
+
+      <div class="suggestions-row" id="suggestionsRow">
+        <button type="button" class="suggestion-chip" data-prompt="رتبلي يومي بهدوء">رتبلي يومي</button>
+        <button type="button" class="suggestion-chip" data-prompt="ساعدني أكتب رسالة رايقة">ساعدني في رسالة</button>
+        <button type="button" class="suggestion-chip" data-prompt="قوليلي نصيحة بسيطة لليوم">نصيحة لليوم</button>
+      </div>
+
+      <footer class="voice-dock">
+        <button type="button" class="dock-btn" id="muteBtn" aria-label="كتم الصوت" title="الصوت">
+          <svg id="muteIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="muteIconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button type="button" class="mic-primary" id="micBtn" aria-label="تحدث مع مايا">
+          <svg id="micIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+            <line x1="8" y1="23" x2="16" y2="23" />
+          </svg>
+          <svg id="stopIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="7" y="7" width="10" height="10" rx="2.5" />
+          </svg>
+        </button>
+
+        <button type="button" class="dock-btn" id="openTypeBtn" aria-label="الكتابة النصية" title="اكتب رسالة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <line x1="6" y1="10" x2="6.01" y2="10" />
+            <line x1="10" y1="10" x2="10.01" y2="10" />
+            <line x1="14" y1="10" x2="14.01" y2="10" />
+            <line x1="18" y1="10" x2="18.01" y2="10" />
+            <line x1="8" y1="14" x2="16" y2="14" />
+          </svg>
+        </button>
+      </footer>
+    </main>
+
+    <!-- Main View 2: Conversation Log -->
+    <section class="chat-stage hidden" id="chatStage" aria-label="سجل المحادثة">
+      <div class="chat-toolbar">
+        <span class="chat-count" id="chatCount">بداية محادثة جديدة</span>
+        <button type="button" class="text-btn" id="clearChatBtn">مسح السجل</button>
+      </div>
+
+      <div class="messages-list" id="messagesList"></div>
+
+      <div class="attachment-preview hidden" id="attachmentPreview" aria-live="polite">
+        <div class="att-thumb hidden" id="attThumb"></div>
+        <div class="att-info">
+          <span class="att-name" id="attName"></span>
+          <span class="att-meta" id="attMeta"></span>
+        </div>
+        <button type="button" class="att-remove" id="attRemoveBtn" aria-label="إزالة المرفق">×</button>
+      </div>
+
+      <form class="composer-bar" id="composerForm" autocomplete="off">
+        <label class="composer-attach" for="chatFileInput" aria-label="إرفاق صورة أو ملف" title="إرفاق صورة أو ملف">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+          </svg>
+        </label>
+        <input type="file" id="chatFileInput" accept="image/*,.pdf,.txt,.md,.csv,.json" class="hidden" />
+        <button type="button" class="composer-mic" id="composerMicBtn" aria-label="إدخال صوتي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          </svg>
+        </button>
+        <input
+          type="text"
+          id="textInput"
+          class="composer-input"
+          placeholder="اكتب لمايا أو أرفق صورة/ملف..."
+          enterkeyhint="send"
+          aria-label="رسالة لمايا"
+        />
+        <button type="submit" class="composer-send" id="sendBtn" aria-label="إرسال">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Settings Sheet -->
+    <div class="sheet-overlay hidden" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+      <div class="sheet-panel">
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 id="settingsHeading">إعدادات مايا</h2>
+          <button type="button" class="icon-btn subtle" id="closeSettingsBtn" aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sheet-body">
+          <!-- Provider -->
+          <div class="setting-group">
+            <label class="setting-label" for="providerSelect">مصدر الذكاء</label>
+            <div class="segmented" id="providerSegments" role="radiogroup" aria-label="مصدر الذكاء">
+              <button type="button" class="seg-btn active" data-provider="demo">تجريبي</button>
+              <button type="button" class="seg-btn" data-provider="gemini">Gemini</button>
+              <button type="button" class="seg-btn" data-provider="openai">OpenAI / محلي</button>
+            </div>
+            <p class="setting-hint" id="providerHint">
+              وضع تجريبي فوري بدون مفتاح API. لتشغيل الذكاء الكامل، اختر Gemini أو OpenAI وأضف مفتاحك الخاص.
+            </p>
+          </div>
+
+          <!-- API Settings (hidden in demo) -->
+          <div class="setting-group hidden" id="apiConfigGroup">
+            <label class="setting-label" for="apiKeyInput">مفتاح الـ API الشخصي</label>
+            <div class="input-with-action">
+              <input type="password" id="apiKeyInput" class="field-input ltr" placeholder="ألصق المفتاح هنا" autocomplete="off" />
+              <button type="button" class="field-action" id="toggleKeyVisBtn">إظهار</button>
+            </div>
+            <p class="setting-hint">يتحفظ على جهازك ده بس (محلياً) ومش بيتبعت لأي وسيط.</p>
+
+            <label class="setting-label mt-14" for="modelInput">اسم الموديل</label>
+            <input type="text" id="modelInput" class="field-input ltr" placeholder="gemini-3.5-flash-lite" autocomplete="off" />
+
+            <div class="hidden mt-14" id="baseUrlGroup">
+              <label class="setting-label" for="baseUrlInput">رابط السيرفر (Base URL)</label>
+              <input type="url" id="baseUrlInput" class="field-input ltr" placeholder="https://api.openai.com/v1" autocomplete="off" />
+              <p class="setting-hint">مناسب لـ OpenAI أو Groq أو OpenRouter أو Ollama على جهازك.</p>
+            </div>
+
+            <button type="button" class="secondary-btn mt-14" id="testApiBtn">اختبار الاتصال بالـ API</button>
+            <p class="setting-hint" id="apiTestStatus" aria-live="polite"></p>
+          </div>
+
+          <!-- Deep Color Palette -->
+          <div class="setting-group">
+            <span class="setting-label">طابع الألوان العميقة</span>
+            <div class="palette-row" id="themeSwatches" role="radiogroup" aria-label="طابع الألوان">
+              <button type="button" class="palette-btn active" data-theme="aurora">
+                <span class="swatch-orb swatch-aurora" aria-hidden="true"></span>
+                <span>شفق</span>
+              </button>
+              <button type="button" class="palette-btn" data-theme="emerald">
+                <span class="swatch-orb swatch-emerald" aria-hidden="true"></span>
+                <span>زمرد</span>
+              </button>
+              <button type="button" class="palette-btn" data-theme="amber">
+                <span class="swatch-orb swatch-amber" aria-hidden="true"></span>
+                <span>عنبري</span>
+              </button>
+            </div>
+            <p class="setting-hint">ألوان عميقة وهادية جوه الزجاج الأسود عشان الشكل يفضل شيك ورايق.</p>
+          </div>
+
+          <!-- Custom Photo inside Orb -->
+          <div class="setting-group">
+            <span class="setting-label">صورة خاصة جوه مايا (اختياري)</span>
+            <div class="setting-actions">
+              <label class="secondary-btn file-btn" for="orbImageInput">اختيار صورة</label>
+              <input type="file" id="orbImageInput" accept="image/*" class="hidden" />
+              <button type="button" class="secondary-btn" id="clearOrbImageBtn">استخدام الدائرة</button>
+            </div>
+            <p class="setting-hint">بتتحفظ على جهازك بس وتبان جوه الإطار الزجاجي في الشاشة الرئيسية.</p>
+          </div>
+
+          <!-- Personality & Dialect -->
+          <div class="setting-group">
+            <label class="setting-label">شخصية مايا</label>
+            <div class="segmented" id="personaSegments" role="radiogroup" aria-label="شخصية مايا">
+              <button type="button" class="seg-btn active" data-persona="calm">رايقة وودودة</button>
+              <button type="button" class="seg-btn" data-persona="concise">ذكية ومختصرة</button>
+              <button type="button" class="seg-btn" data-persona="coach">عملية ومنظمة</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">اللهجة</label>
+            <div class="segmented" id="dialectSegments" role="radiogroup" aria-label="اللهجة">
+              <button type="button" class="seg-btn active" data-dialect="ar-EG">مصري</button>
+              <button type="button" class="seg-btn" data-dialect="ar-SA">فصحى</button>
+              <button type="button" class="seg-btn" data-dialect="en-US">English</button>
+            </div>
+          </div>
+
+          <!-- Personal Memory -->
+          <div class="setting-group">
+            <label class="setting-label" for="memoryInput">ذاكرة مايا عنك (تلقائية + يدوية)</label>
+            <textarea id="memoryInput" class="field-textarea" rows="3" placeholder="مثال: اسمي أحمد، بحب القهوة السادة والهدوء، وشغلي في التصميم..."></textarea>
+            <p class="setting-hint">لما تقول لمايا «افتكري إن...» أو «اسمي...» بتحفظها هنا لوحدها على ذاكرة موبايلك.</p>
+          </div>
+
+          <!-- Voice Settings -->
+          <div class="setting-group">
+            <div class="setting-row">
+              <div>
+                <span class="setting-label inline">الرد الصوتي التلقائي</span>
+                <p class="setting-hint tight">مايا تنطق ردها أول ما يجهز</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="autoSpeakToggle" checked />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="mt-14">
+              <label class="setting-label" for="voiceSelect">اختيار الصوت</label>
+              <select id="voiceSelect" class="field-input"></select>
+            </div>
+
+            <div class="mt-14">
+              <div class="setting-row">
+                <label class="setting-label inline" for="rateSlider">سرعة الصوت</label>
+                <span class="value-readout" id="rateReadout">1.0×</span>
+              </div>
+              <input type="range" id="rateSlider" class="range-input" min="0.75" max="1.25" step="0.05" value="1" />
+            </div>
+
+            <button type="button" class="secondary-btn mt-14" id="testVoiceBtn">تجربة صوت مايا</button>
+          </div>
+
+          <!-- Install on iPhone Guide -->
+          <div class="setting-group">
+            <span class="setting-label">تثبيت مايا على iPhone 11</span>
+            <ol class="install-steps">
+              <li>افتح رابط التطبيق من متصفح <strong>Safari</strong>.</li>
+              <li>اضغط زر المشاركة <strong>Share</strong> أسفل الشاشة.</li>
+              <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- Actions -->
+          <div class="setting-actions">
+            <button type="button" class="secondary-btn" id="exportChatBtn">تصدير المحادثة</button>
+            <button type="button" class="danger-btn" id="resetAllBtn">إعادة ضبط الكل</button>
+          </div>
+
+          <p class="privacy-foot">بياناتك ومفتاحك محفوظة على جهازك فقط. مايا تعمل بحدود أمان طبيعية للمحتوى الآمن والمفيد.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Toast -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
